@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informatik – Linnéuniversitetet</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lnu-blue: #003f7d;
+      --lnu-light: #e8f0f8;
+      --accent: #e8492a;
+      --text: #1a1a2e;
+      --muted: #5a6475;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--lnu-blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    nav .logo span { color: #7dbfff; }
+    nav ul { list-style: none; display: flex; gap: 1.8rem; }
+    nav ul a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; }
+    nav ul a:hover { color: white; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--lnu-blue) 0%, #005bb5 60%, #0a74d4 100%);
+      color: white;
+      text-align: center;
+      padding: 6rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 60px;
+      background: white;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; margin-bottom: 1rem; }
+    .hero p  { font-size: 1.15rem; max-width: 620px; margin: 0 auto 2rem; opacity: 0.9; }
+    .hero-badges { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.4rem; }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 0.3rem 1rem;
+      font-size: 0.85rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.85rem 2.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover { background: #c93d22; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 4rem 1.5rem; max-width: 1080px; margin: 0 auto; }
+
+    h2 { font-size: 1.9rem; color: var(--lnu-blue); margin-bottom: 1rem; }
+    .section-sub { color: var(--muted); max-width: 680px; margin-bottom: 2.5rem; }
+
+    /* CARDS */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card {
+      border: 1px solid #dde4ed;
+      border-radius: 10px;
+      padding: 1.8rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover { box-shadow: 0 8px 24px rgba(0,63,125,0.12); transform: translateY(-4px); }
+    .card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .card h3 { font-size: 1.1rem; color: var(--lnu-blue); margin-bottom: 0.5rem; }
+    .card p  { font-size: 0.92rem; color: var(--muted); }
+
+    /* STATS STRIP */
+    .stats-strip {
+      background: var(--lnu-blue);
+      color: white;
+      padding: 3rem 1.5rem;
+    }
+    .stats-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-around;
+      text-align: center;
+    }
+    .stat-num { font-size: 2.8rem; font-weight: 800; }
+    .stat-label { font-size: 0.9rem; opacity: 0.8; }
+
+    /* COURSES */
+    .course-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .course-item {
+      background: var(--lnu-light);
+      border-left: 4px solid var(--lnu-blue);
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+      font-size: 0.92rem;
+    }
+    .course-item strong { display: block; color: var(--lnu-blue); margin-bottom: 0.25rem; }
+
+    /* QUOTE */
+    .quote-section {
+      background: var(--lnu-light);
+      padding: 4rem 1.5rem;
+    }
+    .quote-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    blockquote {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--lnu-blue);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+    cite { font-size: 0.9rem; color: var(--muted); }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #003f7d, #005bb5);
+      color: white;
+      text-align: center;
+      padding: 5rem 1.5rem;
+    }
+    .cta h2 { color: white; font-size: 2rem; margin-bottom: 1rem; }
+    .cta p  { opacity: 0.85; max-width: 540px; margin: 0 auto 2rem; }
+
+    /* FOOTER */
+    footer {
+      background: #0d1b2e;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: #7dbfff; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Linnéuniversitetet &nbsp;|&nbsp; <span>Informatik</span></div>
+  <ul>
+    <li><a href="#om">Om programmet</a></li>
+    <li><a href="#kurser">Kurser</a></li>
+    <li><a href="#karriar">Karriär</a></li>
+    <li><a href="#sok">Ansök</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <h1>Forma framtidens digitala samhälle</h1>
+  <p>Informatikprogrammet vid Linnéuniversitetet ger dig verktygen att förstå, designa och leda komplexa IT-system – med människan i centrum.</p>
+  <div class="hero-badges">
+    <span class="badge">180 hp &nbsp;·&nbsp; Kandidatexamen</span>
+    <span class="badge">Växjö &amp; Kalmar</span>
+    <span class="badge">Campus &amp; Distans</span>
+    <span class="badge">Höst 2026</span>
+  </div>
+  <a href="#sok" class="btn">Ansök nu</a>
+  <a href="#om" class="btn btn-outline">Läs mer</a>
+</header>
+
+<!-- OM PROGRAMMET -->
+<section id="om">
+  <h2>Vad är informatik?</h2>
+  <p class="section-sub">Informatik handlar om samspelet mellan människa, organisation och teknik. Du lär dig inte bara koda – du lär dig förstå varför, när och hur teknik skapar värde.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">💡</div>
+      <h3>Systemtänkande</h3>
+      <p>Lär dig analysera och modellera komplexa verksamheter och koppla dem till digitala lösningar.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Människa &amp; organisation</h3>
+      <p>Förstå hur användare, team och organisationer samverkar med teknik för ett hållbart resultat.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Systemutveckling</h3>
+      <p>Bygg webbapplikationer, databaser och API:er med moderna metoder som agile och DevOps.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h3>Forskning &amp; analys</h3>
+      <p>Tillämpa vetenskapliga metoder för att undersöka och förbättra digitalisering i praktiken.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Hållbarhet &amp; etik</h3>
+      <p>Reflektera kring digitalisationens samhällspåverkan och ta ansvar för hållbara val.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h3>Projekt i verkligheten</h3>
+      <p>Samarbeta med företag i regionala och nationella uppdrag redan under utbildningen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">93%</div>
+      <div class="stat-label">av alumner är etablerade på arbetsmarknaden inom 6 månader</div>
+    </div>
+    <div>
+      <div class="stat-num">180</div>
+      <div class="stat-label">högskolepoäng · 3 år · kandidatexamen</div>
+    </div>
+    <div>
+      <div class="stat-num">30+</div>
+      <div class="stat-label">företagspartners i Sydsverige</div>
+    </div>
+    <div>
+      <div class="stat-num">Top 5</div>
+      <div class="stat-label">studentnöjdhet bland svenska IT-utbildningar</div>
+    </div>
+  </div>
+</div>
+
+<!-- KURSER -->
+<section id="kurser">
+  <h2>Urval av kurser</h2>
+  <p class="section-sub">Programmet kombinerar tekniska och beteendevetenskapliga kurser för en bred och djup kompetens.</p>
+  <div class="course-list">
+    <div class="course-item"><strong>År 1</strong>Introduktion till informatik</div>
+    <div class="course-item"><strong>År 1</strong>Programmering och webbutveckling</div>
+    <div class="course-item"><strong>År 1</strong>Databasteknik</div>
+    <div class="course-item"><strong>År 1</strong>Människa–datorinteraktion</div>
+    <div class="course-item"><strong>År 2</strong>Systemanalys och design</div>
+    <div class="course-item"><strong>År 2</strong>Agil systemutveckling</div>
+    <div class="course-item"><strong>År 2</strong>Digitalisering i organisationer</div>
+    <div class="course-item"><strong>År 2</strong>IT-säkerhet och integritet</div>
+    <div class="course-item"><strong>År 3</strong>Valfria fördjupningskurser</div>
+    <div class="course-item"><strong>År 3</strong>Examensarbete – 15 hp</div>
+    <div class="course-item"><strong>År 3</strong>AI och framtidens IT</div>
+    <div class="course-item"><strong>År 3</strong>Projektledning &amp; ledarskap</div>
+  </div>
+</section>
+
+<!-- CITAT -->
+<div class="quote-section">
+  <div class="quote-inner">
+    <blockquote>"Informatikprogrammet gav mig en unik kombination av teknisk förståelse och affärssinne. Idag leder jag digitaliseringsinitiativ på ett av Sveriges största företag."</blockquote>
+    <cite>– Sara Lindqvist, alumna 2022, IT-strateg på IKEA</cite>
+  </div>
+</div>
+
+<!-- KARRIÄR -->
+<section id="karriar">
+  <h2>Din karriär efter examen</h2>
+  <p class="section-sub">Med en informatikexamen från LNU är du attraktiv på en bred arbetsmarknad i hela Norden.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>IT-konsult</h3>
+      <p>Hjälp organisationer att digitalisera och effektivisera sina processer.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>UX/UI-designer</h3>
+      <p>Skapa digitala upplevelser som är intuitiva, tillgängliga och effektiva.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛠️</div>
+      <h3>Systemutvecklare</h3>
+      <p>Bygg och underhåll moderna system och applikationer i team.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3>Projektledare</h3>
+      <p>Led komplexa IT-projekt från idé till leverans med rätt metodik.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta" id="sok">
+  <h2>Redo att ta steget?</h2>
+  <p>Ansökan till hösten 2026 öppnar via Antagning.se. Behörighet: Grundläggande behörighet + Matematik 2a/2b/2c.</p>
+  <a href="https://www.antagning.se" class="btn" target="_blank" rel="noopener">Ansök på Antagning.se</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Linnéuniversitetet &nbsp;·&nbsp; Institutionen för informatik &nbsp;·&nbsp;
+     <a href="https://lnu.se" target="_blank" rel="noopener">lnu.se</a>
+  </p>
+  <p style="margin-top:0.5rem;">Växjö: 351 95 &nbsp;|&nbsp; Kalmar: 391 82 &nbsp;|&nbsp; info@lnu.se</p>
+</footer>
+
+</body>
+</html>
